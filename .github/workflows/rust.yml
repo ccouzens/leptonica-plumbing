@@ -117,9 +117,9 @@ jobs:
         run: cargo test --verbose
       - name: Run tests under Valgrind
         if: matrix.name == 'ubuntu-x86_64'
-        run: |
-          cargo test --release
-          valgrind --leak-check=full --show-leak-kinds=all --errors-for-leak-kinds=definite --error-exitcode=1 "$(find target/release/deps/ -maxdepth 1 -type f -executable -name 'leptonica_plumbing-*')"
+        env:
+          CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUNNER: valgrind --leak-check=full --show-leak-kinds=all --errors-for-leak-kinds=definite --error-exitcode=1
+        run: cargo test --release --lib
 
   test-archlinux:
     name: Test (archlinux)
