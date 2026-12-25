@@ -105,8 +105,5 @@ fn get_test() {
     box_2_copied.get_geometry(Some(&mut px), Some(&mut py), Some(&mut pw), Some(&mut ph));
     assert_eq!((px, py, pw, ph), (5, 6, 7, 8));
     // Because Copied creates a new instance
-    assert!(
-        box_2.as_ref() as *const leptonica_sys::Box
-            != box_2_copied.as_ref() as *const leptonica_sys::Box
-    );
+    assert!(!std::ptr::eq(box_2.as_ref(), box_2_copied.as_ref()));
 }

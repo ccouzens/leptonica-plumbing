@@ -10,9 +10,9 @@ pub struct RefCountedExclusive<T: LeptonicaDestroy> {
 
 impl<T: LeptonicaDestroy> RefCountedExclusive<T> {
     /// Creates a new ref counted exclusive wrapper
-
+    ///
     /// # Safety
-
+    ///
     /// It must be safe for this wrapper to destroy (decrement the ref count).
     /// The ref count must have already been incremented before being passed to `new`.
     /// The pointer must not be mutated whilst this wrapper exists, except via this wrapper.

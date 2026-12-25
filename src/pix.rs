@@ -4,7 +4,7 @@ use leptonica_sys::{
 };
 
 use crate::memory::{LeptonicaClone, LeptonicaDestroy, RefCountedExclusive};
-use std::convert::{AsRef, Infallible, TryInto};
+use std::convert::{AsRef, Infallible};
 use std::{ffi::CStr, num::TryFromIntError};
 use thiserror::Error;
 
@@ -92,7 +92,7 @@ impl Pix {
     ///
     /// Read an image from memory
     pub fn read_mem(img: &[u8]) -> Result<RefCountedExclusive<Self>, PixReadMemError> {
-        let ptr = unsafe { pixReadMem(img.as_ptr(), img.len().try_into()?) };
+        let ptr = unsafe { pixReadMem(img.as_ptr(), img.len()) };
         if ptr.is_null() {
             Err(PixReadMemError::NullPtr)
         } else {
