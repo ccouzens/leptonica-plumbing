@@ -1,6 +1,6 @@
 [package]
 name = "leptonica-plumbing"
-version = "1.4.0"
+version = "1.4.1"
 authors = ["Chris Couzens <ccouzens@gmail.com>"]
 edition = "2018"
 description = "Safe wrapper of `leptonica-sys`"
@@ -12,5 +12,5 @@ license = "MIT"
 
 [dependencies]
 leptonica-sys = "~0.4"
-thiserror = "1.0"
+thiserror = "2.0"
 libc = "0.2"
