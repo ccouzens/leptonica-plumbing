@@ -118,7 +118,7 @@ jobs:
       - name: Run tests under Valgrind
         if: matrix.name == 'ubuntu-x86_64'
         env:
-          CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUNNER: valgrind --leak-check=full --show-leak-kinds=all --errors-for-leak-kinds=definite --error-exitcode=1
+          CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUNNER: valgrind --leak-check=full --show-leak-kinds=all --errors-for-leak-kinds=definite,indirect --error-exitcode=1
         run: cargo test --release --lib
 
   test-archlinux:
