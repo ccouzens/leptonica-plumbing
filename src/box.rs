@@ -89,7 +89,9 @@ impl Box {
 
 impl LeptonicaDestroy for Box {
     unsafe fn destroy(&mut self) {
-        boxDestroy(&mut self.0);
+        unsafe {
+            boxDestroy(&mut self.0);
+        }
     }
 }
 

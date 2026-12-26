@@ -1,9 +1,9 @@
 use crate::{
-    memory::{LeptonicaDestroy, RefCounted, RefCountedExclusive},
     Pix,
+    memory::{LeptonicaDestroy, RefCounted, RefCountedExclusive},
 };
 use leptonica_sys::{
-    pixaDestroy, pixaGetCount, pixaGetPix, pixaReadMultipageTiff, L_CLONE, L_COPY,
+    L_CLONE, L_COPY, pixaDestroy, pixaGetCount, pixaGetPix, pixaReadMultipageTiff,
 };
 use std::{convert::TryInto, ffi::CStr};
 
@@ -72,7 +72,9 @@ impl Pixa {
 
 impl LeptonicaDestroy for Pixa {
     unsafe fn destroy(&mut self) {
-        pixaDestroy(&mut self.0);
+        unsafe {
+            pixaDestroy(&mut self.0);
+        }
     }
 }
 
@@ -82,9 +84,7 @@ mod tests {
 
     #[test]
     fn read_multipage_tiff_test() {
-        let pixa =
-            Pixa::read_multipage_tiff(CStr::from_bytes_with_nul(b"multipage.tiff\0").unwrap())
-                .unwrap();
+        let pixa = Pixa::read_multipage_tiff(c"multipage.tiff").unwrap();
         assert_eq!(pixa.get_count(), 2);
         assert_eq!(pixa.get_pix_copied(0).unwrap().get_width(), 165);
         assert_eq!(pixa.get_pix_cloned(0).unwrap().get_height(), 67);

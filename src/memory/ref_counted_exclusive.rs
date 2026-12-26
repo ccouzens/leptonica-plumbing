@@ -1,4 +1,4 @@
-use super::{leptonica_destroy::LeptonicaDestroy, LeptonicaClone, RefCounted};
+use super::{LeptonicaClone, RefCounted, leptonica_destroy::LeptonicaDestroy};
 use std::ops::{Deref, DerefMut};
 
 /// A wrapper for ref counted leptonica pointers that can be safely mutated.

@@ -9,10 +9,10 @@ use self::leptonica_sys::{getImagelibVersions, getLeptonicaVersion};
 pub use leptonica_sys;
 
 pub use crate::str::Str;
+pub use r#box::{Box, BoxCreateValidError};
 pub use boxa::Boxa;
 pub use pix::{Pix, PixReadError, PixReadMemError};
 pub use pixa::Pixa;
-pub use r#box::{Box, BoxCreateValidError};
 
 /// Wrapper for [`getLeptonicaVersion`](https://github.com/DanBloomberg/leptonica/blob/1.82.0/src/utils1.c#L970-L982)
 ///

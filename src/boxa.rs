@@ -1,10 +1,10 @@
 use std::convert::TryInto;
 
-use leptonica_sys::{boxaCreate, boxaDestroy, boxaGetBox, boxaGetCount, l_int32, L_CLONE, L_COPY};
+use leptonica_sys::{L_CLONE, L_COPY, boxaCreate, boxaDestroy, boxaGetBox, boxaGetCount, l_int32};
 
 use crate::{
-    memory::{LeptonicaDestroy, RefCounted, RefCountedExclusive},
     Box,
+    memory::{LeptonicaDestroy, RefCounted, RefCountedExclusive},
 };
 
 /// Wrapper around Leptonica's [`Boxa`](https://tpgit.github.io/Leptonica/struct_boxa.html) structure
@@ -72,7 +72,9 @@ impl Boxa {
 
 impl LeptonicaDestroy for Boxa {
     unsafe fn destroy(&mut self) {
-        boxaDestroy(&mut self.0);
+        unsafe {
+            boxaDestroy(&mut self.0);
+        }
     }
 }
 

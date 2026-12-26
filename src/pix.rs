@@ -169,13 +169,15 @@ impl Pix {
 
 impl LeptonicaDestroy for Pix {
     unsafe fn destroy(&mut self) {
-        pixDestroy(&mut self.0);
+        unsafe {
+            pixDestroy(&mut self.0);
+        }
     }
 }
 
 impl LeptonicaClone for Pix {
     unsafe fn clone(&mut self) -> Self {
-        Self::new_from_pointer(pixClone(self.0))
+        unsafe { Self::new_from_pointer(pixClone(self.0)) }
     }
 }
 

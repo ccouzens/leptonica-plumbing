@@ -2,11 +2,14 @@
 name = "leptonica-plumbing"
 version = "1.4.2"
 authors = ["Chris Couzens <ccouzens@gmail.com>"]
-edition = "2018"
+edition = "2024"
+rust-version = "1.85"
 description = "Safe wrapper of `leptonica-sys`"
 repository = "https://github.com/ccouzens/leptonica-plumbing"
 readme = "README.md"
 keywords = ["leptonica", "image"]
+categories = ["api-bindings", "multimedia::images"]
+exclude = [".github/", ".gitignore", "multipage.tiff"]
 license = "MIT"
 
 [dependencies]
