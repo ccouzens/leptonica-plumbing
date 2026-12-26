@@ -1,4 +1,4 @@
-use self::leptonica_sys::free;
+use self::leptonica_sys::lept_free;
 pub use leptonica_sys;
 use libc::c_char;
 use std::{ffi::CStr, str::Utf8Error};
@@ -35,6 +35,6 @@ impl AsRef<CStr> for Str {
 
 impl Drop for Str {
     fn drop(&mut self) {
-        unsafe { free(self.value.cast()) }
+        unsafe { lept_free(self.value.cast()) }
     }
 }
